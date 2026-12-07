@@ -1,0 +1,99 @@
+Here is your complete command-line workflow using Windows PowerShell to edit locally, save your history in Git, stage on `mypi` via `scp`, and publish to GitHub (`tyoganet-collab`) whenever you are ready.
+
+### One-Time Setup on `mypi`
+
+Make sure `/var/www/html/home` exists and your `cbfon` user has permission to write to it directly via `scp` (if you already ran this, you can skip straight to the daily workflow):
+
+1. Open PowerShell and connect to `mypi`:
+```powershell
+ssh mypi
+
+```
+
+
+2. Create the directory and set ownership so `scp` does not get a `Permission denied` error:
+```bash
+sudo mkdir -p /var/www/html/home
+sudo chown -R cbfon:www-data /var/www/html/home
+sudo chmod -R 775 /var/www/html/home
+exit
+
+```
+
+
+
+---
+
+### Your Daily Command-Line Workflow
+
+#### Step 1: Edit and Save Locally in Git
+
+After making your changes to `index.html` inside your local `home` project folder (`C:\Users\cbfon\Projects\home`):
+
+1. Open PowerShell and go to your project directory:
+```powershell
+cd C:\Users\cbfon\Projects\home
+
+```
+
+
+2. Stage and commit your changes to local Git history:
+```powershell
+git add .
+git commit -m "Update home landing page"
+
+```
+
+
+*(Tip: Replace `"Update home landing page"` with a short note describing what you changed.)*
+
+#### Step 2: Stage on `mypi` via `scp`
+
+Copy your updated files directly to `mypi` to test them at `[http://192.168.2.77/home/](http://192.168.2.77/home/)`:
+
+* **To copy just `index.html`:**
+```powershell
+scp index.html mypi:/var/www/html/home/
+
+```
+
+
+* **To copy everything in your `home` folder (if you later add CSS, JS, or image folders):**
+```powershell
+scp -r * mypi:/var/www/html/home/
+
+```
+
+
+*(Note: Using `*` avoids copying the hidden `.git` folder onto your web server.)*
+
+#### Step 3: Publish Live to GitHub (Optional — When Ready)
+
+Once your staged page looks good on `mypi`, push your saved Git commit up to GitHub:
+
+```powershell
+git push origin main
+
+```
+
+---
+
+### Quick Copy-Paste Summary (All-in-One)
+
+Whenever you finish an edit in `C:\Users\cbfon\Projects\home`, run these lines in PowerShell:
+
+```powershell
+git add .
+git commit -m "Update home page"
+scp index.html mypi:/var/www/html/home/
+
+```
+
+And when you want it live on GitHub:
+
+```powershell
+git push origin main
+
+```
+
+Would you like a quick `.bat` or PowerShell script saved inside `C:\Users\cbfon\Projects\home` so you can run the Git commit + `scp` staging step with a single command like `.\stage.ps1`?
