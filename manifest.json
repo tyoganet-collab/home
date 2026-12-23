@@ -1,0 +1,25 @@
+{
+  "name": "Claude's Hub",
+  "short_name": "Hub",
+  "description": "Tools created by Claude tools.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#121316",
+  "theme_color": "#1e2026",
+  "icons": [
+    {
+      "src": "mylogo.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
